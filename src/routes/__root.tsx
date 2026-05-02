@@ -1,16 +1,14 @@
+import { TanStackDevtools } from '@tanstack/react-devtools'
+import type { QueryClient } from '@tanstack/react-query'
 import {
-  HeadContent,
-  Scripts,
   createRootRouteWithContext,
+  HeadContent,
+  Link,
+  Scripts,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
-
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
-
 import appCss from '../styles.css?url'
-
-import type { QueryClient } from '@tanstack/react-query'
 
 interface MyRouterContext {
   queryClient: QueryClient
@@ -27,7 +25,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Form-sample',
       },
     ],
     links: [
@@ -47,7 +45,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <header>
+          <nav>
+            <Link to="/">Home</Link>
+          </nav>
+        </header>
+        <main>
+          {children}
+        </main>
         <TanStackDevtools
           config={{
             position: 'bottom-right',
