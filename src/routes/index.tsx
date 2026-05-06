@@ -7,6 +7,8 @@ function Home() {
     <div className="p-8">
       <h1 className='text-3xl font-bold'>このサイトはユーザビリティなフォームのサンプルです</h1>
       <div className="p-8">
+        <p>入力フォームの最適化は<a href="https://ja.wikipedia.org/wiki/%E5%85%A5%E5%8A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E6%9C%80%E9%81%A9%E5%8C%96" className='text-blue-500 hover:underline'>EFO</a>ともいいます。</p>
+        <br />
         <h2 className='text-2xl font-semibold'>フォーム一覧</h2>
         <ul>
           <li>
