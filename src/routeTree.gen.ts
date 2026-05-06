@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ApplicationFormRouteImport } from './routes/application-form'
 import { Route as AddressFormRouteImport } from './routes/address-form'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ApplicationFormRoute = ApplicationFormRouteImport.update({
+  id: '/application-form',
+  path: '/application-form',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AddressFormRoute = AddressFormRouteImport.update({
   id: '/address-form',
   path: '/address-form',
@@ -26,31 +32,42 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/address-form': typeof AddressFormRoute
+  '/application-form': typeof ApplicationFormRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/address-form': typeof AddressFormRoute
+  '/application-form': typeof ApplicationFormRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/address-form': typeof AddressFormRoute
+  '/application-form': typeof ApplicationFormRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/address-form'
+  fullPaths: '/' | '/address-form' | '/application-form'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/address-form'
-  id: '__root__' | '/' | '/address-form'
+  to: '/' | '/address-form' | '/application-form'
+  id: '__root__' | '/' | '/address-form' | '/application-form'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AddressFormRoute: typeof AddressFormRoute
+  ApplicationFormRoute: typeof ApplicationFormRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/application-form': {
+      id: '/application-form'
+      path: '/application-form'
+      fullPath: '/application-form'
+      preLoaderRoute: typeof ApplicationFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/address-form': {
       id: '/address-form'
       path: '/address-form'
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AddressFormRoute: AddressFormRoute,
+  ApplicationFormRoute: ApplicationFormRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
