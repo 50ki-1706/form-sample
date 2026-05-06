@@ -1,8 +1,8 @@
 import { useForm } from "@tanstack/react-form";
 import { useRef, useState } from "react";
+import { prefectures } from "#/constants/constans";
 import type { AddressInfo } from "@/api/zipCloud";
 import { fetchAddressByPostalCode, normalizePostalCode } from "@/api/zipCloud";
-import { prefectures } from "@/constants/constans";
 import { applicationFormDefaultValues } from "@/features/application-form/applicationFormDefaults";
 import { applicationFormSchema } from "@/features/application-form/applicationFormSchemas";
 
@@ -84,8 +84,12 @@ const applicationFormPage = () => {
 									onChange={(event) => field.handleChange(event.target.value)}
 								/>
 								{field.state.meta.errors.map((e) => (
-									<em key={e.message} role="alert" className="text-sm text-red-600">
-										{e.message}
+									<em
+										key={String(e?.message)}
+										role="alert"
+										className="text-sm text-red-600"
+									>
+										{String(e?.message)}
 									</em>
 								))}
 							</label>
@@ -106,8 +110,12 @@ const applicationFormPage = () => {
 									onChange={(event) => field.handleChange(event.target.value)}
 								/>
 								{field.state.meta.errors.map((e) => (
-									<em key={e.message} role="alert" className="text-sm text-red-600">
-										{e.message}
+									<em
+										key={String(e?.message)}
+										role="alert"
+										className="text-sm text-red-600"
+									>
+										{String(e?.message)}
 									</em>
 								))}
 							</label>
@@ -129,8 +137,12 @@ const applicationFormPage = () => {
 								onChange={(event) => field.handleChange(event.target.value)}
 							/>
 							{field.state.meta.errors.map((e) => (
-								<em key={e.message} role="alert" className="text-sm text-red-600">
-									{e.message}
+								<em
+									key={String(e?.message)}
+									role="alert"
+									className="text-sm text-red-600"
+								>
+									{String(e?.message)}
 								</em>
 							))}
 						</label>
@@ -155,9 +167,7 @@ const applicationFormPage = () => {
 									void lookupAddress(field.state.value);
 								}}
 								onChange={(event) => {
-									const normalized = normalizePostalCode(
-										event.target.value,
-									);
+									const normalized = normalizePostalCode(event.target.value);
 									field.handleChange(normalized);
 									if (lookupStatus !== "idle") {
 										setLookupStatus("idle");
@@ -178,8 +188,12 @@ const applicationFormPage = () => {
 								</span>
 							)}
 							{field.state.meta.errors.map((e) => (
-								<em key={e.message} role="alert" className="text-sm text-red-600">
-									{e.message}
+								<em
+									key={String(e?.message)}
+									role="alert"
+									className="text-sm text-red-600"
+								>
+									{String(e?.message)}
 								</em>
 							))}
 						</label>
@@ -206,8 +220,12 @@ const applicationFormPage = () => {
 								))}
 							</select>
 							{field.state.meta.errors.map((e) => (
-								<em key={e.message} role="alert" className="text-sm text-red-600">
-									{e.message}
+								<em
+									key={String(e?.message)}
+									role="alert"
+									className="text-sm text-red-600"
+								>
+									{String(e?.message)}
 								</em>
 							))}
 						</label>
@@ -228,8 +246,12 @@ const applicationFormPage = () => {
 								onChange={(event) => field.handleChange(event.target.value)}
 							/>
 							{field.state.meta.errors.map((e) => (
-								<em key={e.message} role="alert" className="text-sm text-red-600">
-									{e.message}
+								<em
+									key={String(e?.message)}
+									role="alert"
+									className="text-sm text-red-600"
+								>
+									{String(e?.message)}
 								</em>
 							))}
 						</label>
@@ -250,8 +272,12 @@ const applicationFormPage = () => {
 								onChange={(event) => field.handleChange(event.target.value)}
 							/>
 							{field.state.meta.errors.map((e) => (
-								<em key={e.message} role="alert" className="text-sm text-red-600">
-									{e.message}
+								<em
+									key={String(e?.message)}
+									role="alert"
+									className="text-sm text-red-600"
+								>
+									{String(e?.message)}
 								</em>
 							))}
 						</label>
@@ -298,8 +324,12 @@ const applicationFormPage = () => {
 								onChange={(event) => field.handleChange(event.target.value)}
 							/>
 							{field.state.meta.errors.map((e) => (
-								<em key={e.message} role="alert" className="text-sm text-red-600">
-									{e.message}
+								<em
+									key={String(e?.message)}
+									role="alert"
+									className="text-sm text-red-600"
+								>
+									{String(e?.message)}
 								</em>
 							))}
 						</label>
@@ -345,9 +375,7 @@ const applicationFormPage = () => {
 										autoComplete="bday-year"
 										value={field.state.value}
 										onBlur={field.handleBlur}
-										onChange={(event) =>
-											field.handleChange(event.target.value)
-										}
+										onChange={(event) => field.handleChange(event.target.value)}
 									>
 										<option value="">----</option>
 										{birthYears.map((year) => (
@@ -379,9 +407,7 @@ const applicationFormPage = () => {
 										autoComplete="bday-month"
 										value={field.state.value}
 										onBlur={field.handleBlur}
-										onChange={(event) =>
-											field.handleChange(event.target.value)
-										}
+										onChange={(event) => field.handleChange(event.target.value)}
 									>
 										<option value="">--</option>
 										{Array.from({ length: 12 }, (_, i) => i + 1).map(
@@ -415,18 +441,14 @@ const applicationFormPage = () => {
 										autoComplete="bday-day"
 										value={field.state.value}
 										onBlur={field.handleBlur}
-										onChange={(event) =>
-											field.handleChange(event.target.value)
-										}
+										onChange={(event) => field.handleChange(event.target.value)}
 									>
 										<option value="">--</option>
-										{Array.from({ length: 31 }, (_, i) => i + 1).map(
-											(day) => (
-												<option key={day} value={day}>
-													{day}
-												</option>
-											),
-										)}
+										{Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
+											<option key={day} value={day}>
+												{day}
+											</option>
+										))}
 									</select>
 									{field.state.meta.errors.map((e) => (
 										<em

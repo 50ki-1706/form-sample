@@ -14,6 +14,9 @@ function Home() {
           <li>
             <Link to="/address-form" className='text-blue-500 hover:underline'>住所フォーム</Link>
           </li>
+          <li>
+            <Link to="/application-form" className='text-blue-500 hover:underline'>申し込みフォーム</Link>
+          </li>
         </ul>
         <br />
         <h2 className='text-2xl font-semibold'>参考</h2>
